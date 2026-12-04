@@ -33,6 +33,12 @@ behind a bot check was fetched by script. Official coverage is **Anchorage only*
   place went uninspected or closed. Lucky Wishbone (a 2025 James Beard America's Classic, open) has no inspection after 2019, and
   Kincaid Grill none after 2023. Hand-checked places therefore never rely on the file alone to be called open, and the app says "No
   scored inspection matched this place in the Anchorage Health Department's file. Its own lookup has every permitted place."
+- **Checked again 2026-12-02:** the file is unchanged (Last-Modified 2026-05-19 07:00 GMT, 14,480,585 bytes, the copy in
+  data/raw/muni/), so the department's export is still stopped. Its robots.txt, absent in October, now disallows ClaudeBot,
+  anthropic-ai and Claude-Web by name (with "Content-Signal: search=yes, ai-train=no, use=reference" for everyone), so no script of
+  ours fetches from opendata.muni.org any more. No pipeline script ever fetched it: data/raw/muni/ and data/raw/arcgis/ were
+  downloaded by hand on 2026-10-26. When the file updates, Nick downloads it by hand into data/raw/muni/LIVES-flat.csv and the
+  rebuild sets `LIVES_MODIFIED` in pipeline/alaska.py to its Last-Modified date.
 - **Envision Connect links:** each facility's page (`…/#/pa1/detail/FA…/PR…`) renders in a browser (a JS app; checked by opening four
   pages once each, 2026-10-26). Safe to link as "full reports"; never scraped.
 - **Cleanup** (`pipeline/official.py`): the file has no facility type, so kinds come from the name. Schools, child care, care homes,

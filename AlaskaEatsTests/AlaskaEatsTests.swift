@@ -99,6 +99,16 @@ final class AlaskaEatsTests: XCTestCase {
         XCTAssertNil(f?.inspection?.reportURL, "a report link to any other host is dropped")
     }
 
+    /// Golden Donuts (app QA, 2026-11-30): closed at an enforcement visit, reopened at an opening visit six days later. The opening
+    /// carries no score, so the history holds a null there and still decodes, latest first.
+    func testAnUnscoredReopeningVisitDecodes() throws {
+        let json = #"{"in":{"n":3,"h":[["2026-04-28",3,null,1],["2026-04-22",2,81,0],["2026-04-08",1,76,2]]}}"#
+        let d = try JSONDecoder().decode(PlaceDetail.self, from: Data(json.utf8))
+        XCTAssertEqual(d.inspection?.h.map(\.score), [nil, 81, 76])
+        XCTAssertEqual(d.inspection?.h.first?.d, "2026-04-28")
+        XCTAssertEqual(d.inspection?.h.first?.t, 1)
+    }
+
     func testDatesAreCalendarDays() {
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!

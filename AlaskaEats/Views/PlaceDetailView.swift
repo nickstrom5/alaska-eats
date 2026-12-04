@@ -189,7 +189,7 @@ struct PlaceDetailView: View {
                     if let h = detail?.inspection?.h, h.count > 1 {
                         VStack(alignment: .leading, spacing: 4) {
                             ForEach(Array(h.prefix(8).enumerated()), id: \.offset) { _, v in
-                                Text([DayFormat.text(v.d) ?? v.d, model.itype(v.t), "\(v.score)/100", model.step(v.step)?.label].compactMap { $0 }.joined(separator: " · "))
+                                Text([DayFormat.text(v.d) ?? v.d, model.itype(v.t), v.score.map { "\($0)/100" } ?? "no score", model.step(v.step)?.label].compactMap { $0 }.joined(separator: " · "))
                                     .font(.caption).foregroundStyle(Theme.ink2)
                             }
                         }

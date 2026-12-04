@@ -1,13 +1,13 @@
 {
  "schema": 2,
- "version": "2026-11-03.1",
+ "version": "2026-11-03.2",
  "records_through": "2026-11-03",
  "min_app_build": 1,
  "files": {
   "detail-anchorage": {
-   "path": "detail-anchorage-a5bd73cb1397.json",
-   "sha256": "a5bd73cb1397c9b264e9c9419624fb7ade0bd0af929fee58d599bc1254a2e0ca",
-   "bytes": 163667
+   "path": "detail-anchorage-fc9c10cd7fb1.json",
+   "sha256": "fc9c10cd7fb1dfd5ae75b108f4372a82fb04b601cd16e6c13737ba7373033c16",
+   "bytes": 163974
   },
   "detail-interior": {
    "path": "detail-interior-38c7a50fd724.json",
@@ -45,19 +45,34 @@
    "bytes": 1358
   },
   "places": {
-   "path": "places-69dce46e649e.json",
-   "sha256": "69dce46e649e48f11cfbaa00ace1eba1c73a1cbc646fcd6dbdc2f64785b1fd48",
-   "bytes": 351399
+   "path": "places-a0c89521f878.json",
+   "sha256": "a0c89521f8781edd0ea5f99b62556b2375e00357b5614c188d72014816e7bb5e",
+   "bytes": 351448
   },
   "state": {
-   "path": "state-87e3205673e2.json",
-   "sha256": "87e3205673e2720fea30afb9465d702df73956f60c4bc30bb09e0935775d33b8",
-   "bytes": 6554
+   "path": "state-d01c94882079.json",
+   "sha256": "d01c9488207965e04540feef45c81d811a76e8621107894767abfafcac83e933",
+   "bytes": 6599
   }
  },
  "counts": {
   "places": 2036,
   "restaurants": 1905,
-  "bytes": 581012
+  "bytes": 581413
+ },
+ "previous": {
+  "version": "2026-11-03.1",
+  "files": {
+   "detail-anchorage": "detail-anchorage-a5bd73cb1397.json",
+   "detail-interior": "detail-interior-38c7a50fd724.json",
+   "detail-kenai-peninsula": "detail-kenai-peninsula-b504090e0c6f.json",
+   "detail-kodiak-southwest-aleutians": "detail-kodiak-southwest-aleutians-807b27bfbc18.json",
+   "detail-mat-su": "detail-mat-su-0e9854c6c4a7.json",
+   "detail-prince-william-sound-copper-river": "detail-prince-william-sound-copper-river-b55a34b22d2a.json",
+   "detail-southeast": "detail-southeast-0f4934739ac9.json",
+   "detail-western-arctic": "detail-western-arctic-ba8bc9730445.json",
+   "places": "places-69dce46e649e.json",
+   "state": "state-87e3205673e2.json"
+  }
  }
 }

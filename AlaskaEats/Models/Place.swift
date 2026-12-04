@@ -138,18 +138,19 @@ struct InspectionRecord: Hashable {
     init(step: Int, score: Int, d: String) { self.step = step; self.score = score; self.d = d }
 }
 
-/// One scored inspection: [date, next-step index, score, inspection type index].
+/// One inspection: [date, next-step index, score, inspection type index]. The score is null for the one unscored visit the data
+/// carries: the opening visit that reopened a place after its latest scored visit closed it (pipeline/inspections.py).
 struct InspectionVisit: Decodable, Hashable {
     let d: String
     let step: Int
-    let score: Int
+    let score: Int?
     let t: Int
 
     init(from decoder: Decoder) throws {
         var c = try decoder.unkeyedContainer()
         d = try c.decode(String.self)
         step = try c.decode(Int.self)
-        score = try c.decode(Int.self)
+        score = try c.decodeNil() ? nil : try c.decode(Int.self)
         t = try c.decode(Int.self)
     }
 }

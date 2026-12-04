@@ -17,6 +17,7 @@ from common import (norm_name, nice, name_sim, cuisine, FOOD_COST, MARGIN, MARGI
                     canon_city, town_key, FOODCAT)
 from brands import brand_of
 import official
+import inspections
 import tracking_params
 import link_blocklist
 from listings_util import official_match, _close_words
@@ -1350,27 +1351,28 @@ print("tags:", {t_: int(o["t_" + t_].sum()) for t_ in TAGS},
 # Only Regular, Reinspection and Enforcement inspections carry a score (0-100 in the file's own column; 63-100 occur). The score is shown
 # as published, with its date; the department's next step for that visit (inspection_description) is shown with it, in sentence case.
 # There is no pass/fail column (inspection_result is empty), so there is no band of ours. A place gets a facility's inspections only
-# through its own matched permit, or a permit of the same business whose name agrees (Colorado's lesson), never a mobile unit's.
+# through its own matched permit, or a permit of the same business whose name agrees (Colorado's lesson), never a mobile unit's. Of
+# those, the permit with the newest scored inspection speaks for the place (a kitchen and a bar permit are inspected separately), and a
+# closure followed by a later visit shows that visit's next step (pipeline/inspections.py, tested by test_inspections.py).
 INS = official.anc_inspections()   # sets official.RECORDS_THROUGH
 INS_FROM = (pd.Timestamp(official.RECORDS_THROUGH) - pd.DateOffset(years=3)).strftime("%Y-%m-%d")
 INS = INS[INS.d >= INS_FROM]
 INS_BY = {b_: g for b_, g in INS.groupby("lic", sort=False)}
-NEXT = {"SCHEDULE REGULAR INSPECTION WITHIN 12 MONTHS": "Next regular inspection within 12 months", "NO ACTION": "No action",
-        "REINSPECTION REQUIRED WITHIN 6 MONTHS": "Reinspection required within 6 months",
-        "REINSPECTION REQUIRED WITHIN 3 MONTHS": "Reinspection required within 3 months", "REINSPECTION REQUIRED": "Reinspection required",
-        "ENFORCEMENT INSPECTION REQUIRED": "Enforcement inspection required", "LONGER DATE ADVANCE": "Next inspection date moved later",
-        "SHORTER DATE ADVANCE": "Next inspection date moved sooner", "CLOSED FACILITY": "Closed by the department",
-        "CLOSED FACILITY AND RE-OPENED": "Closed and reopened", "ISSUED PERMIT": "Permit issued", "FOLLOW-UP": "Follow-up",
-        "IN PERSON REQUIRED": "In-person visit required"}
+NEXT, LOW = inspections.NEXT, inspections.LOW
+# bar permits, from the permits' own names in the file (official.py keeps the name without its " - BAR" part): a place holding both a
+# bar permit and a food-service permit shows the food-service permit's result (Nick, 2026-12-03)
+_raw_names = official.anc_frame().sort_values("d").groupby("fid").business_name.last()
+BAR_PERMITS = inspections.bar_permits({l: (b_, _raw_names.get(l[4:], n_)) for l, b_, n_ in zip(F.lic, F.biz, F["name"])
+                                       if isinstance(l, str) and l.startswith("ANC-")})
 RES = sorted(set(NEXT.values()))
-LOW = {"Reinspection required", "Reinspection required within 3 months", "Enforcement inspection required", "Closed by the department"}
 F_keys = dict(zip(F.lic, F["keys"])); F_kind = dict(zip(F.lic, F.kind)); F_num = dict(zip(F.lic, F.num)); F_jur = dict(zip(F.lic, F.jur))
 F_pt = {l: (a, b) for l, a, b in zip(F.lic, F.lat, F.lon) if a == a and b == b}
 cols_i = ["in_res", "in_pts", "in_date", "in_type", "in_n", "in_rr", "in_cl", "in_hist", "in_items", "in_jur"]
 # the facility's own page on the department's Envision Connect lookup (renders in a browser; checked 2026-10-26, never scraped)
 F_link = {l: u for l, u in zip(F.lic, F.get("link", pd.Series([None] * len(F)))) if isinstance(u, str) and u.startswith("https://anchorageonline.envisionconnect.com/")}
-recs = []
-for off_, b, k, cty, st_, pla, plo in zip(o.off, o.biz, o.k, o.county, o.street, o.lat, o.lon):
+recs, REOPENED, PERMIT_SWITCH = [], [], []
+F_name0 = dict(zip(F.lic, F["name"]))
+for off_, b, k, cty, st_, pla, plo, brand_ in zip(o.off, o.biz, o.k, o.county, o.street, o.lat, o.lon, o.brand_n):
     if cty != "Anchorage Municipality":
         recs.append([None] * (len(cols_i) + 2)); continue
     own = F.lic.iat[int(off_)] if off_ == off_ else None
@@ -1387,25 +1389,22 @@ for off_, b, k, cty, st_, pla, plo in zip(o.off, o.biz, o.k, o.county, o.street,
         q = F_pt.get(x)
         return q is not None and pla == pla and math.hypot((q[0] - pla) * 111000, (q[1] - plo) * 54000) <= 400
     ok_ = lambda x: isinstance(x, str) and F_jur.get(x) == "anc" and F_kind.get(x) in ("restaurant", "retail") and agrees(x) and near(x)
-    cand = [own] if ok_(own) else []
-    if not cand and b == b:
-        cand = [x for x in F.lic[F.biz == b] if ok_(x)]
-    g, gx = None, None
-    for x in cand:   # a restaurant with a kitchen and a bar permit: the one with the most inspections speaks for the place
-        h = INS_BY.get(x)
-        if h is not None and h.score.notna().any() and (g is None or h.score.notna().sum() > g.score.notna().sum()):
-            g, gx = h, x
-    if g is None:
+    # the matched permit and, for an independent place, every permit of the same business that agrees and is here (a kitchen and its bar)
+    cand = inspections.candidates(own, list(F.lic[F.biz == b]) if b == b else [], ok_, chain=isinstance(brand_, str), bar=BAR_PERMITS)
+    gx = inspections.pick_permit(cand, INS_BY, prefer=own, bar=BAR_PERMITS)
+    if gx is None:
         recs.append([None] * (len(cols_i) + 2)); continue
-    sc = g[g.score.notna()]
-    last = sc.iloc[-1]
-    nxt = [NEXT.get(str(v).upper().strip(), str(v).capitalize()) for v in sc.next]
-    recs.append([nxt[-1], int(round(last.score)), last.d, last.typ, len(sc), int(sum(x in LOW for x in nxt)),
-                 int(sum(x == "Closed by the department" for x in nxt)),
-                 [[r_.d, n_, int(round(r_.score)), r_.typ] for r_, n_ in zip(sc.itertuples(), nxt)][::-1],
-                 list(last.viol) if isinstance(last.viol, list) else None, "anc", F_link.get(gx), gx])
+    r_ = inspections.record(INS_BY[gx])
+    if r_["reopened"]:
+        REOPENED.append(f"{gx}: {r_['reopened']['typ']} {r_['reopened']['d']} -> {r_['step']}")
+    if own in cand and gx != own:
+        PERMIT_SWITCH.append(f"{F_name0.get(own)} {own} -> {gx}")
+    recs.append([r_["step"], r_["score"], r_["date"], r_["typ"], r_["n"], r_["n_low"], r_["n_closed"], r_["hist"], r_["viol"], "anc",
+                 F_link.get(gx), gx])
 o[cols_i + ["in_url", "in_lic"]] = pd.DataFrame(recs, index=o.index, columns=cols_i + ["in_url", "in_lic"])
 INS_THROUGH = {"anc": official.RECORDS_THROUGH}
+print("bar permits in the file:", len(BAR_PERMITS), "| reopened after a closure:", REOPENED, "| a later permit of the same business speaks for the place:", len(PERMIT_SWITCH), PERMIT_SWITCH)
+QA_DEBUG["reopened"], QA_DEBUG["permit_switch"] = REOPENED, PERMIT_SWITCH
 print("Anchorage places with the department's inspection score:", int(o.in_jur.notna().sum()), "| latest next step:",
       o.in_res.value_counts().to_dict(), "| score < 80:", int((o.in_pts.fillna(100) < 80).sum()), "| records through", INS_THROUGH)
 
@@ -1779,7 +1778,8 @@ if APP:
             p["in"] = [INSJ.index(x.in_jur), RES.index(x.in_res), int(x.in_pts), x.in_date]
             # detail: the scored visits of the last 3 years, latest first ([date, next step, score, type]), and the latest visit's
             # cited items as the department wrote them
-            dt_["in"] = {"n": int(x.in_n), "h": [[d, RES.index(b_), int(sc), ITYPES.index(t_)] for d, b_, sc, t_ in x.in_hist[:8]]}
+            dt_["in"] = {"n": int(x.in_n), "h": [[d, RES.index(b_), None if sc is None else int(sc), ITYPES.index(t_)]
+                                                 for d, b_, sc, t_ in x.in_hist[:8]]}
             if x.in_items: dt_["in"]["v"] = list(x.in_items)
             if isinstance(x.get("in_url"), str): dt_["in"]["r"] = x.in_url
         if p["la"] != p["la"] or p["lo"] != p["lo"]:
