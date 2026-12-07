@@ -1,4 +1,4 @@
-// Alaska Eats web app: the iPhone app's guides, search, filters, map and place details, in the browser.
+// Alaska Eats web app: the guides, search, filters, map and place details, in the browser.
 // Keep its guide rules in step with AlaskaEats/Models/Guide.swift and its search with AlaskaEats/Models/Search.swift.
 // Same data as the app, split by scripts/make-site.py into data/core.json (list, search and map columns), data/ids.json (each place's
 // stable id, fetched at the first tap, key, scroll or hover, so a visit that only looks doesn't download it; saved places and #p= links
@@ -322,7 +322,7 @@
     if (!p.idt || p.isc == null) {
       return section("Health inspections", `<p class="ex-fine">${p.co != null && COUNTY_NAMES[p.co] === "Anchorage Municipality"
         ? "No scored inspection matched this place in the Anchorage Health Department's file. Its own lookup has every permitted place."
-        : "Outside Anchorage the Alaska Department of Environmental Conservation inspects restaurants, but it publishes no results in bulk and its site doesn't allow apps to read it, so this site shows none."}</p>`
+        : "Outside Anchorage the Alaska Department of Environmental Conservation inspects restaurants, but it publishes no results in bulk and its site doesn't allow automated reading, so this site shows none."}</p>`
         + (p.co != null && COUNTY_NAMES[p.co] === "Anchorage Municipality" ? `<p><a href="${esc(ANC_LOOKUP)}" rel="noopener" target="_blank">The department's inspection lookup</a></p>` : ""));
     }
     const i = d.in && typeof d.in === "object" ? d.in : {};
@@ -394,15 +394,13 @@
       html += section("Official records", lic.map((l) => kv(String(l[0]) + (l[1] ? ` ${l[1]}` : ""), String(l[2] || "") + (l[3] ? `, expires ${l[3]}` : ""))).join("")
         + (lic.length ? "" : kv("Permit or license", anc ? "— (none matched)" : "— (only Anchorage's are published)"))
         + kv("Serves alcohol", p.liq ? "Yes (Anchorage liquor license)" : "—")
-        + `<p class="ex-fine">Only the Municipality of Anchorage publishes its records: the Health Department's food permits (from its inspection file) and the Clerk's list of liquor licenses (published ${esc(fmtDate(META.lic))}), with the license type and expiration year. Outside Anchorage the state's permit and license lists aren't open to apps, so a missing record means unknown, not unlicensed. Dry and damp communities never show "No": only "—". <a href="${esc(ANC_DATA)}" rel="noopener" target="_blank">Anchorage's open data</a></p>`);
+        + `<p class="ex-fine">Only the Municipality of Anchorage publishes its records: the Health Department's food permits (from its inspection file) and the Clerk's list of liquor licenses (published ${esc(fmtDate(META.lic))}), with the license type and expiration year. Outside Anchorage the state's permit and license lists aren't open to automated reading, so a missing record means unknown, not unlicensed. Dry and damp communities never show "No": only "—". <a href="${esc(ANC_DATA)}" rel="noopener" target="_blank">Anchorage's open data</a></p>`);
     }
     html += section("How we know it's here", kv("Listed as", TIER[p.t])
       + (p.t === 2 ? kv("Official record", "Anchorage food permit or liquor license") : "")
       + (p.ch >= 2 ? kv("Locations in Alaska", p.ch.toLocaleString()) : "") + `<p class="ex-fine">${esc(howWeKnow(p))}</p>`);
-    const store_url = safeUrl(window.APP_STORE_URL);   // set in the page footer script once the App Store listing exists
-    html += store_url
-      ? `<p class="ex-app">Save it on your phone: <a href="${esc(store_url)}" rel="noopener">get the free iPhone app</a></p>`
-      : `<p class="ex-app">The iPhone app is coming soon. <a href="${BASE}/#download">Ask for early access</a></p>`;
+    // the app is Eats Ranked, which carries this guide; data-applive is set by scripts/make-site.py (APP_LIVE) once it's on the App Store
+    html += `<p class="ex-app">Also in <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked for iPhone and iPad</a>, ${$("#ex-app").dataset.applive ? "free on" : "coming soon to"} the App Store.</p>`;
     panel.innerHTML = html;
     panel.dataset.id = pid;
     panel.dataset.i = String(p.i);

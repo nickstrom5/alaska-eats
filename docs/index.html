@@ -2,18 +2,15 @@
 <html lang="en" data-base="/alaska-eats">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YfPxYBJDc639ac4gHFGjFpJLVatKf6JcrBZeF/tuACM='; style-src 'sha256-3sk3KFjRmDFDG5kxwrLKzp+VhkK5kfU7CY0Uk/O4/1E='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-PZlbYI4lW6hl5GbfiYqcB3RmnkFpuJfe0xhYVUNpWEw='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant App</title>
-<meta name="description" content="Halibut, roadhouses and reindeer dogs: a free iPhone and iPad guide to 1,905 Alaska restaurants, with hand-checked lists and Anchorage scores.">
+<title>Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant Guide</title>
+<meta name="description" content="Halibut, roadhouses and reindeer dogs: a free guide to 1,905 Alaska restaurants, with hand-checked lists and the Anchorage Health Department&#x27;s scores.">
 <link rel="canonical" href="https://nickstrom5.github.io/alaska-eats/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f204b">
-<!-- Smart App Banner: once the App Store Connect record exists, replace APP_ID with the numeric Apple ID and uncomment.
-<meta name="apple-itunes-app" content="app-id=APP_ID">
--->
-<meta property="og:title" content="Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant App">
-<meta property="og:description" content="Halibut, roadhouses and reindeer dogs: a free iPhone and iPad guide to 1,905 Alaska restaurants, with hand-checked lists and Anchorage scores.">
+<meta property="og:title" content="Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant Guide">
+<meta property="og:description" content="Halibut, roadhouses and reindeer dogs: a free guide to 1,905 Alaska restaurants, with hand-checked lists and the Anchorage Health Department&#x27;s scores.">
 <meta property="og:url" content="https://nickstrom5.github.io/alaska-eats/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alaska Eats">
@@ -23,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Alaska Eats: halibut, roadhouses &amp; reindeer. Alaska restaurants, with hand-checked halibut, salmon and king crab, roadhouses and reindeer dogs.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant App">
-<meta name="twitter:description" content="Halibut, roadhouses and reindeer dogs: a free iPhone and iPad guide to 1,905 Alaska restaurants, with hand-checked lists and Anchorage scores.">
+<meta name="twitter:title" content="Alaska Eats: Seafood, Roadhouses &amp; Alaska Restaurant Guide">
+<meta name="twitter:description" content="Halibut, roadhouses and reindeer dogs: a free guide to 1,905 Alaska restaurants, with hand-checked lists and the Anchorage Health Department&#x27;s scores.">
 <meta name="twitter:image" content="https://nickstrom5.github.io/alaska-eats/og.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='lg-r'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3CclipPath id='lg-b'%3E%3Cpath d='M9.92 33.92C9.60 26.56 13.12 22.40 19.20 22.08C32.00 21.44 46.08 25.60 54.08 30.40C55.68 31.68 55.68 36.80 54.08 38.08C46.08 42.56 32.00 45.44 19.20 44.80C13.12 44.48 10.24 40.32 9.92 33.92Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23lg-r)'%3E%3Crect width='64' height='64' fill='%230F204B'/%3E%3Cpath d='M9.92 33.92C9.60 26.56 13.12 22.40 19.20 22.08C32.00 21.44 46.08 25.60 54.08 30.40C55.68 31.68 55.68 36.80 54.08 38.08C46.08 42.56 32.00 45.44 19.20 44.80C13.12 44.48 10.24 40.32 9.92 33.92Z' fill='%23F2845C'/%3E%3Cpath d='M0.00 64.00L0.00 38.72C22.40 42.56 44.80 41.28 64.00 36.48L64.00 64.00Z' fill='%23C9583A' clip-path='url(%23lg-b)'/%3E%3Cpath d='M16.64 25.60Q21.44 31.36 16.64 37.12M23.68 24.83Q28.48 31.46 23.68 38.08M30.72 25.73Q35.52 32.06 30.72 38.40M37.76 27.39Q42.56 32.83 37.76 38.27M44.16 29.44Q48.96 33.60 44.16 37.76' fill='none' stroke='%23FBE3D3' stroke-width='2.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/alaska-eats/favicon-32.png">
@@ -90,10 +87,6 @@
   .step { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
   .step .n { flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--on-orange); font-weight: 800; display: grid; place-items: center; }
   .step p { margin: 4px 0 0; color: var(--ink2); }
-  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 0 -20px; padding: 4px 20px 14px; scroll-snap-type: x proximity; list-style: none; }
-  .shots li { flex: 0 0 auto; width: 210px; scroll-snap-align: start; }
-  .shots img { display: block; width: 210px; height: auto; border-radius: 24px; border: 1px solid var(--rule); background: var(--surface2); }
-  .shots p { font-size: 14px; color: var(--muted); margin: 8px 2px 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
   .card h3 { font: 900 16px/1.1 var(--head-font); text-transform: uppercase; letter-spacing: .01em; }
@@ -173,26 +166,6 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "MobileApplication",
-   "@id": "https://nickstrom5.github.io/alaska-eats/#app",
-   "name": "Alaska Eats: Restaurants",
-   "alternateName": [
-    "Alaska Eats",
-    "Alaska Eats: Halibut, Roadhouses \u0026 Reindeer"
-   ],
-   "description": "A free guide to 1,905 Alaska restaurants, with hand-checked lists of halibut, salmon and crab, Anchorage's global kitchens, roadhouses and lodges, reindeer dogs and sourdough, 7 James Beard honorees, and the Anchorage Health Department's own inspection scores. Sort by distance, open Apple Maps' live place card for hours and photos, and save places for your next trip.",
-   "url": "https://nickstrom5.github.io/alaska-eats/",
-   "image": "https://nickstrom5.github.io/alaska-eats/og.png",
-   "operatingSystem": "iOS, iPadOS",
-   "applicationCategory": "TravelApplication",
-   "applicationSubCategory": "Food \u0026 Drink",
-   "inLanguage": "en",
-   "publisher": {
-    "@id": "https://nickstrom5.github.io/alaska-eats/#org"
-   },
-   "screenshot": "https://nickstrom5.github.io/alaska-eats/img/screen-home.png"
-  },
-  {
    "@type": "Organization",
    "@id": "https://nickstrom5.github.io/alaska-eats/#org",
    "name": "Alaska Eats",
@@ -221,10 +194,8 @@
    "@type": "WebSite",
    "@id": "https://nickstrom5.github.io/alaska-eats/#website",
    "name": "Alaska Eats",
-   "alternateName": [
-    "Alaska Eats app"
-   ],
    "url": "https://nickstrom5.github.io/alaska-eats/",
+   "description": "A free guide to 1,905 Alaska restaurants, with hand-checked lists of halibut, salmon and crab, Anchorage's global kitchens, roadhouses and lodges, reindeer dogs and sourdough, 7 James Beard honorees, and the Anchorage Health Department's own inspection scores.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://nickstrom5.github.io/alaska-eats/#org"
@@ -244,7 +215,7 @@
    "name": "Is Alaska Eats free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Completely: no price, no ads, no in-app purchases and no account to create. It's an iPhone and iPad app on its way to the App Store, with no Android version yet; until it's out, the web search here works in any browser."
+    "text": "Completely: no price, no ads and no account to create. It's a website, so it works in any browser, on any phone or computer. The same guide is in Eats Ranked for iPhone and iPad, coming soon to the App Store."
    }
   },
   {
@@ -268,7 +239,7 @@
    "name": "What about restaurants outside Anchorage?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The Alaska Department of Environmental Conservation inspects them, but it publishes no results in bulk and its website doesn't allow automated reading, so the app shows no inspections outside Anchorage. The places themselves come from open map data and our own checks."
+    "text": "The Alaska Department of Environmental Conservation inspects them, but it publishes no results in bulk and its website doesn't allow automated reading, so this site shows no inspections outside Anchorage. The places themselves come from open map data and our own checks."
    }
   },
   {
@@ -284,7 +255,7 @@
    "name": "Does it show ratings and reviews?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not from us. Tapping a place opens Apple Maps' own card inside the app, with Apple's current ratings, hours, photos and directions. None of our lists is sorted by anyone's rating."
+    "text": "Not from us. In the web search, each place links to Apple Maps, which has Apple's current ratings, hours, photos and directions. None of our lists is sorted by anyone's rating."
    }
   },
   {
@@ -292,7 +263,7 @@
    "name": "Does it need my location?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Location only matters for putting the nearest places first. If you share it, it stays on your iPhone or iPad and never reaches us, and the app works fine without it. On this website, Near me reads your location inside your browser and nowhere else."
+    "text": "No. Location only matters for putting the nearest places first, and the search works fine without it. If you share it, Near me reads your location inside your browser and nowhere else; it never reaches us."
    }
   },
   {
@@ -323,11 +294,11 @@
   <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
   <main id="main">
   <section class="hero">
-    <p class="kicker">Alaska Eats: halibut, roadhouses & reindeer for iPhone and iPad</p>
+    <p class="kicker">Alaska Eats: halibut, roadhouses & reindeer</p>
     <h1>Alaska restaurants, halibut to roadhouses</h1>
     <p class="lede">Looking for fresh halibut and king crab, a reindeer dog in downtown Anchorage or a roadhouse breakfast on a long drive? Alaska Eats starts with lists we checked place by place, adds James Beard honorees and the Anchorage Health Department's own inspection scores, and maps 1,905 restaurants, cafés, bars and espresso stands in 85 Alaska towns.</p>
-    <div class="cta-row"><a class="btn store-btn" href="mailto:nick@eatsranked.com?subject=Alaska%20Eats%20early%20access&amp;body=Send%20me%20the%20TestFlight%20link."><span class="store-label">Ask for early access</span></a><a class="btn btn-ghost" href="/alaska-eats/explore/">Search on the web</a><span class="pill store-note">No charge, no ads, no sign-in. The App Store release is on its way.</span></div>
-    <ul class="stats" aria-label="What's in the app">
+    <div class="cta-row"><a class="btn" href="/alaska-eats/explore/">Search Alaska restaurants</a><span class="pill">No charge, no ads, no sign-in. Also in <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked for iPhone and iPad</a>, coming soon to the App Store.</span></div>
+    <ul class="stats" aria-label="What's in the guide">
       <li><b>19</b><span>hand-checked places</span></li>
       <li><b>7</b><span>James Beard honorees</span></li>
       <li><b>458</b><span>Anchorage inspection scores</span></li>
@@ -348,16 +319,9 @@
       <li class="step"><div class="n" aria-hidden="true">3</div><div><h3>Head out.</h3><p>Check today's hours and photos on Apple Maps' card, call ahead, get directions, or save the place for the next trip. Many places open only in summer, so check before a long drive.</p></div></li>
     </ol>
   </section>
-
-  <section id="screens">
-    <h2>Inside the app</h2>
-    <ul class="shots" tabindex="0" aria-label="Alaska Eats app screenshots">
-      <li><picture><source srcset="/alaska-eats/img/screen-home.webp" type="image/webp"><img src="/alaska-eats/img/screen-home.png" alt="The Alaska Eats home screen: the Big Dipper and North Star header, a search box and guide cards for Halibut, Salmon &amp; Crab, Reindeer Dogs, Sourdough, Roadhouses &amp; Lodges, Anchorage&#x27;s Global Kitchens and James Beard Honors, each with its count of places." width="480" height="1043" loading="lazy" decoding="async"></picture><p>A guide for each Alaska craving.</p></li><li><picture><source srcset="/alaska-eats/img/screen-seafood.webp" type="image/webp"><img src="/alaska-eats/img/screen-seafood.png" alt="The hand-checked Halibut, Salmon &amp; Crab list in Alaska Eats, nearest first from the Homer Spit, with each place&#x27;s town, kind of food and distance." width="480" height="1043" loading="lazy" decoding="async"></picture><p>Halibut, salmon and crab, checked by hand.</p></li><li><picture><source srcset="/alaska-eats/img/screen-detail.webp" type="image/webp"><img src="/alaska-eats/img/screen-detail.png" alt="Whisky &amp; Ramen in Alaska Eats: its address, a James Beard semifinalist tag, a button for Apple Maps&#x27; ratings, hours and photos, Directions, Call and Website buttons, a small map, its James Beard honor and its Anchorage inspection score with the department&#x27;s next step." width="480" height="1043" loading="lazy" decoding="async"></picture><p>Each place, with Anchorage&#x27;s own score.</p></li><li><picture><source srcset="/alaska-eats/img/screen-map.webp" type="image/webp"><img src="/alaska-eats/img/screen-map.png" alt="The Alaska Eats map around Anchorage, with pins for hand-checked places and filter buttons for seafood, honors and inspected places." width="480" height="1043" loading="lazy" decoding="async"></picture><p>The map, by guide.</p></li><li><picture><source srcset="/alaska-eats/img/screen-honors.webp" type="image/webp"><img src="/alaska-eats/img/screen-honors.png" alt="The James Beard honors list in Alaska Eats." width="480" height="1043" loading="lazy" decoding="async"></picture><p>James Beard honorees.</p></li>
-    </ul>
-  </section>
   <section id="guides">
     <h2>Alaska food guides</h2>
-    <p class="sub">Each of the app's longer lists has its own page here, free to read; the shorter ones are in the <a href="/alaska-eats/explore/">web search</a>.</p>
+    <p class="sub">Each of the longer lists has its own page here, free to read; the shorter ones are in the <a href="/alaska-eats/explore/">web search</a>.</p>
     <div class="grid2">
       <a class="card gc gc-seafood" href="/alaska-eats/alaska-seafood-restaurants.html"><b>6</b><h3>Halibut, salmon &amp; crab</h3><p>6 hand-checked places in Anchorage, Homer and Ketchikan.</p></a><a class="card gc gc-global" href="/alaska-eats/anchorage-global-kitchens.html"><b>6</b><h3>Anchorage&#x27;s global kitchens</h3><p>6 hand-checked places in Anchorage.</p></a>
       <a class="card gc gc-oldest" href="/alaska-eats/alaska-oldest-restaurants.html"><b>4</b><h3>Alaska&#39;s oldest restaurants</h3><p>4 places open at the same spot since 1970 or earlier.</p></a>
@@ -374,28 +338,28 @@
 
   <section id="pricing">
     <h2>Free, with no catch</h2>
-    <p class="sub">The app costs nothing, shows no ads and sells nothing inside, and there's no account to make. The lists ship inside the app, so they open right away and keep working when the signal drops out between towns.</p>
+    <p class="sub">Alaska Eats costs nothing, shows no ads and sells nothing, and there's no account to make. The guides and the search are open to anyone with a browser. The Eats Ranked app keeps a state's lists on the phone, so they still open when the signal drops out between towns.</p>
   </section>
 
   <section id="privacy">
-    <h2>What stays on your phone</h2>
-    <p class="sub">Alaska Eats collects nothing about you: no sign-in, no analytics, no ads. Location, if you turn it on, only puts the nearest places first, and your saved places are kept on the phone or iPad. The website has no cookies and no trackers. <a href="/alaska-eats/privacy.html">The privacy policy</a> has the details.</p>
+    <h2>What stays in your browser</h2>
+    <p class="sub">Alaska Eats collects nothing about you: no sign-in, no analytics, no ads, no cookies and no trackers. Location, if you share it, only puts the nearest places first, and it is read inside your browser; the places you save are kept there too. <a href="/alaska-eats/privacy.html">The privacy policy</a> has the details.</p>
   </section>
 
   <section id="faq">
     <h2>Questions</h2>
-    <details><summary>Is Alaska Eats free?</summary><p>Completely: no price, no ads, no in-app purchases and no account to create. It&#x27;s an iPhone and iPad app on its way to the App Store, with no Android version yet; until it&#x27;s out, the web search here works in any browser.</p></details><details><summary>Where do the lists come from?</summary><p>Two kinds of source. The seafood, global kitchens, roadhouse, reindeer dog and sourdough lists are our own research from fall 2026: a dated 2025 or 2026 page names each place (the place&#x27;s own site, local news or a tourism listing), or an older one does and the place holds an active Anchorage food permit. The wider directory of 1,905 restaurants comes from Overture Maps&#x27; open place data, checked in Anchorage against the Health Department&#x27;s food permits and the Clerk&#x27;s liquor licenses, keeping the kinds of listing that proved reliable there.</p></details><details><summary>How do I check an Anchorage restaurant&#x27;s inspection?</summary><p>The Anchorage Health Department scores its regular inspections, reinspections and enforcement visits out of 100 and publishes the scores. Alaska Eats shows the latest score for 458 places, with its date and the department&#x27;s next step, exactly as published, and links each one to the department&#x27;s own reports. The department&#x27;s open-data file hasn&#x27;t been updated since May 19, 2026, so a newer visit may be on its site and not here yet.</p></details><details><summary>What about restaurants outside Anchorage?</summary><p>The Alaska Department of Environmental Conservation inspects them, but it publishes no results in bulk and its website doesn&#x27;t allow automated reading, so the app shows no inspections outside Anchorage. The places themselves come from open map data and our own checks.</p></details><details><summary>Are summer-only places listed?</summary><p>Yes. Many lodges, roadhouses and seafood shacks open only in summer, and a place closed for the winter is never marked closed for good. Where our research found a place&#x27;s season, its hand-checked note says so; check the hours before a long drive.</p></details><details><summary>Does it show ratings and reviews?</summary><p>Not from us. Tapping a place opens Apple Maps&#x27; own card inside the app, with Apple&#x27;s current ratings, hours, photos and directions. None of our lists is sorted by anyone&#x27;s rating.</p></details><details><summary>Does it need my location?</summary><p>No. Location only matters for putting the nearest places first. If you share it, it stays on your iPhone or iPad and never reaches us, and the app works fine without it. On this website, Near me reads your location inside your browser and nowhere else.</p></details><details><summary>A place has closed, or something&#x27;s wrong. How do I tell you?</summary><p>Write to nick@eatsranked.com with the place&#x27;s name, its town and what changed. Corrections ship with the next data update.</p></details>
+    <details><summary>Is Alaska Eats free?</summary><p>Completely: no price, no ads and no account to create. It&#x27;s a website, so it works in any browser, on any phone or computer. The same guide is in Eats Ranked for iPhone and iPad, coming soon to the App Store.</p></details><details><summary>Where do the lists come from?</summary><p>Two kinds of source. The seafood, global kitchens, roadhouse, reindeer dog and sourdough lists are our own research from fall 2026: a dated 2025 or 2026 page names each place (the place&#x27;s own site, local news or a tourism listing), or an older one does and the place holds an active Anchorage food permit. The wider directory of 1,905 restaurants comes from Overture Maps&#x27; open place data, checked in Anchorage against the Health Department&#x27;s food permits and the Clerk&#x27;s liquor licenses, keeping the kinds of listing that proved reliable there.</p></details><details><summary>How do I check an Anchorage restaurant&#x27;s inspection?</summary><p>The Anchorage Health Department scores its regular inspections, reinspections and enforcement visits out of 100 and publishes the scores. Alaska Eats shows the latest score for 458 places, with its date and the department&#x27;s next step, exactly as published, and links each one to the department&#x27;s own reports. The department&#x27;s open-data file hasn&#x27;t been updated since May 19, 2026, so a newer visit may be on its site and not here yet.</p></details><details><summary>What about restaurants outside Anchorage?</summary><p>The Alaska Department of Environmental Conservation inspects them, but it publishes no results in bulk and its website doesn&#x27;t allow automated reading, so this site shows no inspections outside Anchorage. The places themselves come from open map data and our own checks.</p></details><details><summary>Are summer-only places listed?</summary><p>Yes. Many lodges, roadhouses and seafood shacks open only in summer, and a place closed for the winter is never marked closed for good. Where our research found a place&#x27;s season, its hand-checked note says so; check the hours before a long drive.</p></details><details><summary>Does it show ratings and reviews?</summary><p>Not from us. In the web search, each place links to Apple Maps, which has Apple&#x27;s current ratings, hours, photos and directions. None of our lists is sorted by anyone&#x27;s rating.</p></details><details><summary>Does it need my location?</summary><p>No. Location only matters for putting the nearest places first, and the search works fine without it. If you share it, Near me reads your location inside your browser and nowhere else; it never reaches us.</p></details><details><summary>A place has closed, or something&#x27;s wrong. How do I tell you?</summary><p>Write to nick@eatsranked.com with the place&#x27;s name, its town and what changed. Corrections ship with the next data update.</p></details>
   </section>
 
   <section id="download" class="final">
     <h2>Find your next plate of halibut</h2>
-    <p class="sub">The iPhone and iPad app is almost here, and it's free. Ask for early access.</p>
-    <div class="cta-row"><a class="btn store-btn" href="mailto:nick@eatsranked.com?subject=Alaska%20Eats%20early%20access&amp;body=Send%20me%20the%20TestFlight%20link."><span class="store-label">Ask for early access</span></a></div>
+    <p class="sub">Everything here works in your browser today. The same Alaska guide is in <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked for iPhone and iPad</a>, one free app with the state guides inside, coming soon to the App Store.</p>
+    <div class="cta-row"><a class="btn" href="/alaska-eats/explore/">Search Alaska restaurants</a><a class="btn btn-ghost" href="https://eatsranked.com/#app" rel="noopener">About the Eats Ranked app</a></div>
   </section>
   </main>
   <footer>
     <nav aria-label="Footer">
-      <a href="/alaska-eats/">Alaska Eats app</a>
+      <a href="/alaska-eats/">Alaska Eats home</a>
       <a href="/alaska-eats/explore/">Search Alaska restaurants</a>
       <a href="/alaska-eats/alaska-seafood-restaurants.html">Halibut, salmon &amp; crab</a>
       <a href="/alaska-eats/anchorage-global-kitchens.html">Anchorage&#x27;s global kitchens</a>
@@ -403,26 +367,15 @@
       <a href="/alaska-eats/alaska-james-beard-restaurants.html">James Beard honors</a>
       <a href="/alaska-eats/anchorage-restaurant-inspections.html">Anchorage restaurant inspections</a>
       <a href="/alaska-eats/cities/">Cities and towns</a>
+      <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked app</a>
       <a href="/alaska-eats/privacy.html">Privacy policy</a>
       <a href="/alaska-eats/terms.html">Terms of use</a>
       <a href="mailto:nick@eatsranked.com">Email us</a>
     </nav>
     <p>Place data: hand-checked research by Alaska Eats (fall 2026); the Municipality of Anchorage's open data (the Health Department's inspection file and the Clerk's liquor licenses); Overture Maps Foundation places (CDLA Permissive 2.0); town and borough outlines from the U.S. Census Bureau (public domain). Not affiliated with or endorsed by the State of Alaska, the Department of Environmental Conservation, the Alcohol and Marijuana Control Office, the Municipality of Anchorage or its Health Department, Travel Alaska, any restaurant or chain, or the James Beard Foundation. James Beard Foundation and James Beard Award are trademarks of the James Beard Foundation. Places open and close, and many open only in summer, so check before you go.</p>
-    <p>© 2026 Alaska Eats. Part of <a href="https://eatsranked.com/" rel="noopener">Eats Ranked</a>, restaurant apps state by state.</p>
+    <p>© 2026 Alaska Eats. Part of <a href="https://eatsranked.com/" rel="noopener">Eats Ranked</a>, free restaurant guides state by state.</p>
     <p>Created by <a href="https://work-with-nick.com/" rel="author">Nick Soderstrom</a>.</p>
   </footer>
 </div>
-<script>
-  // Once the App Store listing exists, paste its URL here (looks like https://apps.apple.com/app/id123456789).
-  // Every button switches from "Ask for early access" to "Download on the App Store" automatically (then use Apple's badge artwork,
-  // see store_button() in scripts/make-site.py). Also fill in the apple-itunes-app meta tag in <head> on every page, and put the
-  // MobileApplication "offers" back in the landing page's JSON-LD (re-run scripts/make-site.py after editing it there).
-  var APP_STORE_URL = "";
-  if (APP_STORE_URL) {
-    document.querySelectorAll(".store-btn").forEach(function (b) { b.href = APP_STORE_URL; b.rel = "noopener"; });
-    document.querySelectorAll(".store-label").forEach(function (l) { l.textContent = "Download on the App Store"; });
-    document.querySelectorAll(".store-note").forEach(function (n) { n.textContent = "Free for iPhone and iPad."; });
-  }
-</script>
 </body>
 </html>
